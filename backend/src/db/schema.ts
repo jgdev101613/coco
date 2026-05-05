@@ -8,7 +8,7 @@ import {
   jsonb,
   date,
 } from "drizzle-orm/pg-core";
-import { desc, relations } from "drizzle-orm";
+import { relations } from "drizzle-orm";
 
 export type OrderStatus = "pending" | "paid" | "failed";
 export type UserRole = "customer" | "support" | "admin";
