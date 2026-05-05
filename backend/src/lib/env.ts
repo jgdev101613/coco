@@ -1,4 +1,3 @@
-import { error } from "console";
 import { z } from "zod";
 
 const envSchema = z.object({
