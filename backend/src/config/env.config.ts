@@ -13,7 +13,7 @@ export const ENV = {
   // Clerk Config
   CLERK_PUBLISHABLE_KEY: process.env.CLERK_PUBLISHABLE_KEY,
   CLERK_SECRET_KEY: process.env.CLERK_SECRET_KEY,
-
+  CLERK_WEKHOOK_SECRET: process.env.CLERK_WEKHOOK_SECRET,
   // Sentry Config
   SENTRY_DSN: process.env.SENTRY_DSN,
 
