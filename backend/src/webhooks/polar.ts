@@ -4,7 +4,6 @@ import { checkoutSessions, orderItems, orders } from "../db/schema";
 import { eq } from "drizzle-orm";
 import { db } from "../db";
 import { Webhook } from "standardwebhooks";
-import { error } from "console";
 
 function headerString(headers: Request["headers"], name: string) {
   const value = headers[name];
