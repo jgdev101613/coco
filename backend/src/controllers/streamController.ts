@@ -1,5 +1,5 @@
 import type { Request, Response, NextFunction } from "express";
-import { getAuth, clerkClient, APIKey } from "@clerk/express";
+import { getAuth, clerkClient } from "@clerk/express";
 import { getLocalUser } from "../db/users.js";
 import {
   getStreamChatServer,
