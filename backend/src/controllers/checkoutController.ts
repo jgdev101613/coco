@@ -6,7 +6,6 @@ import { getLocalUser } from "../db/users";
 import { db } from "../db";
 import { CheckoutSessionLine, checkoutSessions, products } from "../db/schema";
 import { and, eq, inArray } from "drizzle-orm";
-import { error } from "console";
 import { polarCreateCheckout } from "../lib/polar";
 
 const env = getEnv();
