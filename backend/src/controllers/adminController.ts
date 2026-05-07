@@ -8,7 +8,7 @@ import { db } from "../db";
 import { orderItems, productImages, products } from "../db/schema";
 import { eq, count } from "drizzle-orm";
 import z from "zod";
-import { deleteImageKitAsset } from "../lib/imageKit";
+import { deleteImageKitAsset } from "../lib/ImageKit";
 
 const env = getEnv();
 
