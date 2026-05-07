@@ -10,6 +10,7 @@ import { ClerkProvider } from "@clerk/react";
 import { BrowserRouter } from "react-router";
 import { SentryErrorFallback } from "./components/SentryErrorFallback.jsx";
 import { SentryUserSync } from "./components/SentryUserSync.jsx";
+import SmoothScrollProvider from "./components/SmoothScrollProvider.jsx";
 
 const queryClient = new QueryClient();
 
@@ -46,7 +47,9 @@ createRoot(document.getElementById("root")).render(
     <QueryClientProvider client={queryClient}>
       <BrowserRouter>
         <Sentry.ErrorBoundary fallback={<SentryErrorFallback />}>
-          <App />
+          <SmoothScrollProvider>
+            <App />
+          </SmoothScrollProvider>
         </Sentry.ErrorBoundary>
       </BrowserRouter>
     </QueryClientProvider>

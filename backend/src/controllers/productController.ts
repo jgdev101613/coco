@@ -1,7 +1,7 @@
 import type { Request, Response, NextFunction } from "express";
 import { db } from "../db";
 import { products } from "../db/schema";
-import { desc, eq, and } from "drizzle-orm";
+import { eq, and } from "drizzle-orm";
 
 export async function listProducts(
   req: Request,
@@ -12,18 +12,37 @@ export async function listProducts(
     const cat =
       typeof req.query.category === "string" ? req.query.category.trim() : "";
 
-    const activeOnly = eq(products.active, true);
     const whereClause = cat
-      ? and(activeOnly, eq(products.category, cat))
-      : activeOnly;
+      ? and(eq(products.active, true), eq(products.category, cat))
+      : eq(products.active, true);
 
-    const rows = await db
-      .select()
-      .from(products)
-      .where(whereClause)
-      .orderBy(desc(products.createdAt));
+    const rows = await db.query.products.findMany({
+      where: whereClause,
+      with: {
+        productImages: {
+          orderBy: (productImages, { asc }) => [asc(productImages.sortOrder)],
+        },
+      },
+      orderBy: (products, { desc }) => [desc(products.createdAt)],
+    });
 
-    res.json({ success: true, message: "Products found", products: rows });
+    const payload = rows.map((product) => {
+      const primaryImage =
+        product.productImages.find((img) => img.isPrimary) ??
+        product.productImages[0] ??
+        null;
+
+      return {
+        ...product,
+        imageUrl: primaryImage?.imageUrl ?? null,
+      };
+    });
+
+    res.json({
+      success: true,
+      message: "Products found",
+      products: payload,
+    });
   } catch (error) {
     next(error);
   }
