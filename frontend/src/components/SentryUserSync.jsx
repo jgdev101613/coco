@@ -1,9 +1,9 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import { useAuth } from "@clerk/react";
 import * as Sentry from "@sentry/react";
 
-// Attach clerk id into sentry error
-const SentryUserSync = () => {
+/** keeps Sentry user context in sync with Clerk (errors and replays show which user). */
+export function SentryUserSync() {
   const { isLoaded, userId } = useAuth();
 
   useEffect(() => {
@@ -12,6 +12,4 @@ const SentryUserSync = () => {
   }, [isLoaded, userId]);
 
   return null;
-};
-
-export default SentryUserSync;
+}
