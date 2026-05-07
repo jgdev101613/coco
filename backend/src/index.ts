@@ -1,21 +1,27 @@
+// Config
 import "dotenv/config";
 import express from "express";
 import cors from "cors";
-
 import fs from "node:fs";
 import path from "node:path";
-
-import * as Sentry from "@sentry/node";
-
-import { clerkMiddleware } from "@clerk/express";
-import { clerkWebhookHandler } from "./webhooks/clerk";
 import { getEnv } from "./lib/env";
 import keepAliveCron from "./lib/cron";
 
+// Sentry
+import * as Sentry from "@sentry/node";
+
+// Clerk
+import { clerkMiddleware } from "@clerk/express";
+import { clerkWebhookHandler } from "./webhooks/clerk";
+
+// Routes
 import productRouter from "./routes/productRoutes";
 import meRouter from "./routes/meRoutes";
 import streamRouter from "./routes/streamRoutes";
 import checkoutRouter from "./routes/checkoutRoutes";
+import adminRouter from "./routes/adminRoutes";
+
+// Polar
 import { polarWebhookHandler } from "./webhooks/polar";
 import { sentryClerkUserMiddleware } from "./middleware/sentryClerkUser";
 
@@ -44,6 +50,7 @@ app.use("/api/me", meRouter);
 app.use("/api/products", productRouter);
 app.use("/api/stream", streamRouter);
 app.use("/api/checkout", checkoutRouter);
+app.use("/api/admin", adminRouter);
 
 const publicDir = path.join(process.cwd(), "public");
 if (fs.existsSync(publicDir)) {
