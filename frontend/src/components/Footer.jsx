@@ -2,7 +2,6 @@ import { useEffect, useRef } from "react";
 import { Link } from "react-router";
 import {
   HeadphonesIcon,
-  TruckIcon,
   ShoppingBagIcon,
   ShoppingCartIcon,
   PackageIcon,
@@ -10,7 +9,6 @@ import {
 } from "lucide-react";
 
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 export default function Footer() {
   const footerRef = useRef(null);
@@ -18,45 +16,28 @@ export default function Footer() {
   const bottomRef = useRef(null);
 
   useEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
-
     const ctx = gsap.context(() => {
       gsap.fromTo(
         cardRef.current?.children || [],
-        {
-          opacity: 0,
-          y: 30,
-        },
+        { opacity: 0, y: 24 },
         {
           opacity: 1,
           y: 0,
-          stagger: 0.1,
-          duration: 0.7,
+          stagger: 0.08,
+          duration: 0.6,
           ease: "power3.out",
-          scrollTrigger: {
-            trigger: footerRef.current,
-            start: "top 85%",
-            once: true,
-          },
         },
       );
 
       gsap.fromTo(
         bottomRef.current,
-        {
-          opacity: 0,
-          y: 20,
-        },
+        { opacity: 0, y: 16 },
         {
           opacity: 1,
           y: 0,
-          duration: 0.6,
+          duration: 0.5,
           ease: "power3.out",
-          scrollTrigger: {
-            trigger: bottomRef.current,
-            start: "top 95%",
-            once: true,
-          },
+          delay: 0.2,
         },
       );
     }, footerRef);
