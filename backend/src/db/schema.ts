@@ -78,8 +78,8 @@ export const checkoutSessions = pgTable("checkout_sessions", {
     .references(() => users.id, { onDelete: "cascade" }),
   polarCheckoutId: text("polar_checkout_id").unique(),
   lines: jsonb("lines").$type<CheckoutSessionLine[]>().notNull(),
-  totalCents: integer("currency").notNull(),
-  currency: text("currency").notNull().default("php"),
+  totalCents: integer("total_cents").notNull(),
+  currency: text("currency").notNull(),
   createdAt: timestamp("created_at", { withTimezone: true })
     .defaultNow()
     .notNull(),

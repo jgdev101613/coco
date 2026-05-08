@@ -1,4 +1,4 @@
-import type { Response, Request, NextFunction } from "express";
+import type { Request, Response, NextFunction } from "express";
 import { getEnv } from "../lib/env";
 import z from "zod";
 import { getAuth } from "@clerk/express";
@@ -27,6 +27,7 @@ export async function createCheckout(
   next: NextFunction,
 ) {
   try {
+    // only signed-in users can start checkout
     const { userId, isAuthenticated } = getAuth(req);
     if (!isAuthenticated || !userId) {
       res.status(401).json({ error: "Unauthorized" });
@@ -34,31 +35,28 @@ export async function createCheckout(
     }
 
     const parsed = cartSchema.safeParse(req.body);
-
     if (!parsed.success) {
-      res.status(400).json({
-        success: false,
-        error: "Invalid cart",
-        details: parsed.error.flatten(),
-      });
+      res
+        .status(400)
+        .json({ error: "Invalid cart", details: parsed.error.flatten() });
       return;
     }
 
+    // polar access token is required
     if (!env.POLAR_ACCESS_TOKEN) {
-      res
-        .status(503)
-        .json({ success: false, error: "Payments are not configured" });
+      res.status(503).json({ error: "Payments are not configured" });
       return;
     }
 
     const localUser = await getLocalUser(userId);
     if (!localUser) {
-      res.status(503).json({ success: false, error: "Account not sycned yet" });
+      res.status(503).json({ error: "Account not synced yet" });
       return;
     }
 
     const ids = parsed.data.items.map((i) => i.productId);
 
+    // load every cart product that exists, is active, and matches the IDs we asked for.
     const prodRows = await db
       .select()
       .from(products)
@@ -69,10 +67,8 @@ export async function createCheckout(
       return;
     }
 
-    // Calculate Actual Price
     const byId = new Map(prodRows.map((p) => [p.id, p]));
     let totalCents = 0;
-
     const lines: CheckoutSessionLine[] = [];
 
     for (const line of parsed.data.items) {
@@ -88,7 +84,7 @@ export async function createCheckout(
     if (totalCents < 10) {
       res.status(400).json({
         error:
-          "Total below Polar minimum (e.g. PHP requires at least 10 Pesos)",
+          "Total below Polar minimum (e.g. PHP requires at least 50 cents)",
       });
       return;
     }
@@ -130,7 +126,8 @@ export async function createCheckout(
       .where(eq(checkoutSessions.id, session.id));
 
     res.json({ checkoutUrl: checkout.url });
-  } catch (error) {
-    next(error);
+  } catch (e) {
+    console.error(e);
+    next(e);
   }
 }
