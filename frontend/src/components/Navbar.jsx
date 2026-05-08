@@ -122,10 +122,10 @@ const Navbar = () => {
     >
       <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-base-100/70 shadow-[0_10px_40px_rgba(0,0,0,0.12)] backdrop-blur-2xl">
         {/* Glow */}
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(255,255,255,0.12),transparent_35%),radial-gradient(circle_at_bottom_right,rgba(255,196,0,0.28),transparent_35%),radial-gradient(circle_at_center,rgba(255,221,87,0.12),transparent_60%)]" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(255,255,255,0.12),transparent_35%),radial-gradient(circle_at_bottom_right,rgba(255,196,0,0.28),transparent_35%),radial-gradient(circle_at_center,rgba(255,221,87,0.12),transparent_60%)]" />
 
         {/* Top Border Glow */}
-        <div className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-yellow-400/60 to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-yellow-400/60 to-transparent" />
 
         <div className="relative flex min-h-18.5 items-center justify-between px-4 md:px-6">
           {/* LEFT */}
@@ -257,7 +257,7 @@ const Navbar = () => {
         </div>
 
         {/* Mobile Navigation */}
-        <div className="flex items-center justify-center gap-2 border-t border-white/5 px-3 py-2 lg:hidden">
+        <div className="relative z-20 flex items-center justify-center gap-2 border-t border-white/5 px-3 py-2 lg:hidden">
           {navLinks.map((item) => {
             if (item.auth && !isSignedIn) return null;
 
@@ -268,7 +268,7 @@ const Navbar = () => {
               <Link
                 key={item.to}
                 to={item.to}
-                className={`flex flex-1 items-center justify-center gap-2 rounded-xl px-3 py-2 text-sm transition-all duration-300 ${
+                className={`relative z-20 flex flex-1 items-center justify-center gap-2 rounded-xl px-3 py-2 text-sm transition-all duration-300 ${
                   active
                     ? "bg-primary text-primary-content"
                     : "bg-base-200/40 text-base-content/70"
@@ -283,7 +283,7 @@ const Navbar = () => {
           {role === "admin" && (
             <Link
               to="/admin"
-              className={`flex flex-1 items-center justify-center gap-2 rounded-xl px-3 py-2 text-sm transition-all duration-300 ${
+              className={`relative z-20 flex flex-1 items-center justify-center gap-2 rounded-xl px-3 py-2 text-sm transition-all duration-300 ${
                 location.pathname === "/admin"
                   ? "bg-primary text-primary-content"
                   : "bg-base-200/40 text-base-content/70"
