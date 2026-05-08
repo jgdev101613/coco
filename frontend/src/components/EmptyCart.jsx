@@ -59,10 +59,10 @@ export default function EmptyCart() {
 
         <div className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:justify-center">
           <Link
-            to="/#catalog"
+            to="/products"
             className="inline-flex items-center justify-center gap-2 rounded-xl bg-yellow-400 px-5 py-3 text-sm font-bold text-black transition-colors duration-200 hover:bg-yellow-300"
           >
-            Browse catalog
+            Browse Products
             <ArrowRightIcon className="size-4" aria-hidden />
           </Link>
 

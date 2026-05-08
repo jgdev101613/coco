@@ -18,6 +18,7 @@ import { SentryDemoPage } from "./pages/SentryDemoPage";
 import OrderDetailPage from "./pages/OrderDetailPage";
 import OrderChatPage from "./pages/OrderChatPage";
 import OrderSummaryPage from "./pages/OrderSummaryPage";
+import ProductsPage from "./pages/ProductsPage";
 
 function App() {
   const { isLoaded, isSignedIn } = useAuth();
@@ -30,6 +31,7 @@ function App() {
         <Route path="/" element={<HomePage />} />
         <Route path="/cart" element={<CartPage />} />
         <Route path="/product/:slug" element={<ProductDetailPage />} />
+        <Route path="/products" element={<ProductsPage />} />
         <Route
           path="/orders"
           element={isSignedIn ? <OrderPage /> : <Navigate to={"/"} replace />}

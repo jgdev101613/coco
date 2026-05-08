@@ -105,7 +105,7 @@ const HomeHero = ({ categories, loadingCategories }) => {
           </p>
 
           {/* Buttons */}
-          <div className="mt-8 flex flex-wrap gap-4">
+          <div className="mt-8 flex flex-col lg:flex-row gap-4">
             <a
               href="#catalog"
               className="group btn border-none bg-yellow-400 px-6 text-black shadow-lg transition-all duration-300 hover:scale-[1.03] hover:bg-yellow-300"
@@ -124,7 +124,7 @@ const HomeHero = ({ categories, loadingCategories }) => {
           </div>
 
           {/* Features */}
-          <div className="mt-10 flex gap-3">
+          <div className="mt-10 flex flex-col lg:flex-row gap-3">
             <div className="flex items-center gap-2 rounded-2xl border border-white/10 bg-base-100/50 px-4 py-3 backdrop-blur-md">
               <Trophy className="size-4 text-yellow-500" />
 
@@ -165,7 +165,7 @@ const HomeHero = ({ categories, loadingCategories }) => {
           </div>
 
           {/* Floating Stats */}
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="rounded-2xl border border-white/10 bg-base-100/60 p-5 shadow-lg backdrop-blur-xl">
               <p className="text-xs uppercase tracking-[0.2em] text-base-content/50">
                 Categories
