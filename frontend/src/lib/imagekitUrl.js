@@ -18,19 +18,44 @@
  * Text overlay (brand watermark). Chained after base transforms with ":".
  * @see https://imagekit.io/docs/add-overlays-on-images
  */
-function buildNorthwindTextLayer({ w, h }) {
-  const maxDim = Math.max(
-    w != null && w > 0 ? w : 0,
-    h != null && h > 0 ? h : 0,
-    200,
-  );
-  let fs = 28;
-  if (maxDim <= 180) fs = 11;
-  else if (maxDim <= 240) fs = 13;
-  else if (maxDim <= 400) fs = 16;
-  else if (maxDim <= 700) fs = 22;
-  else fs = 30;
-  return `l-text,i-Northwind,fs-${fs},co-FFFFFF,bg-0F172A90,pa-8_12,lx-N14,ly-14,lap-top_right,l-end`;
+
+function buildCocoImageLayer({ w, h }) {
+  const maxDim = Math.max(w || 0, h || 0, 200);
+
+  let overlayWidth = 120;
+
+  // Responsive watermark sizing
+  if (maxDim <= 180) overlayWidth = 40;
+  else if (maxDim <= 240) overlayWidth = 55;
+  else if (maxDim <= 400) overlayWidth = 70;
+  else if (maxDim <= 700) overlayWidth = 90;
+  else overlayWidth = 120;
+
+  return [
+    "l-image",
+    "i-watermarks/coco-watermark.png",
+    `w-${overlayWidth}`,
+    "oi-65",
+    "lx-N14",
+    "ly-14",
+    "lap-top_right",
+    "l-end",
+  ].join(",");
+}
+
+/**
+ * Full ImageKit transformation
+ */
+function buildImageKitTransform({ w, h }) {
+  const base = [
+    `w-${w || 800}`,
+    `h-${h || 800}`,
+    "c-maintain_ratio",
+    "q-90",
+    "f-auto",
+  ].join(",");
+
+  return `${base}:${buildNorthwindImageLayer({ w, h })}`;
 }
 
 /**

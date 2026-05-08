@@ -48,6 +48,48 @@ export async function listProducts(
   }
 }
 
+export async function getProductBySlug(
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) {
+  try {
+    const row = await db.query.products.findFirst({
+      where: and(
+        eq(products.slug, req.params.slug as string),
+        eq(products.active, true),
+      ),
+      with: {
+        productImages: {
+          orderBy: (productImages, { asc }) => [asc(productImages.sortOrder)],
+        },
+      },
+    });
+
+    if (!row) {
+      return res.status(404).json({ error: "Product not found" });
+    }
+
+    const primaryImage =
+      row.productImages.find((img) => img.isPrimary) ??
+      row.productImages[0] ??
+      null;
+
+    const payload = {
+      ...row,
+      imageUrl: primaryImage?.imageUrl ?? null,
+    };
+
+    res.json({
+      success: true,
+      message: "Product found",
+      product: payload,
+    });
+  } catch (error) {
+    next(error);
+  }
+}
+
 export async function getCategories(
   _req: Request,
   res: Response,
@@ -64,27 +106,6 @@ export async function getCategories(
     );
 
     res.json({ success: true, message: "Categories found", categories });
-  } catch (error) {
-    next(error);
-  }
-}
-
-export async function getProductBySlug(
-  req: Request,
-  res: Response,
-  next: NextFunction,
-) {
-  try {
-    const [row] = await db
-      .select()
-      .from(products)
-      .where(eq(products.slug, req.params.slug as string))
-      .limit(1);
-
-    if (!row || !row.active)
-      return res.status(404).json({ error: "Product not found" });
-
-    res.json({ success: true, message: "Product found", product: row });
   } catch (error) {
     next(error);
   }

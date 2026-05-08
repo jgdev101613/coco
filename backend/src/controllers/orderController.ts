@@ -138,13 +138,42 @@ export async function getOrder(
         id: orderItems.id,
         quantity: orderItems.quantity,
         unitPriceCents: orderItems.unitPriceCents,
-        product: products,
+        productId: products.id,
+        name: products.name,
+        slug: products.slug,
+        description: products.description,
+        category: products.category,
+        subCategory: products.subCategory,
+        imageUrl: productImages.imageUrl,
       })
       .from(orderItems)
       .innerJoin(products, eq(orderItems.productId, products.id))
-      .where(eq(orderItems.orderId, order.id));
+      .leftJoin(
+        productImages,
+        and(
+          eq(productImages.productId, products.id),
+          eq(productImages.isPrimary, true),
+        ),
+      )
+      .where(eq(orderItems.orderId, order.id))
+      .orderBy(asc(orderItems.id));
 
-    res.json({ order, items });
+    const payloadItems = items.map((item) => ({
+      id: item.id,
+      quantity: item.quantity,
+      unitPriceCents: item.unitPriceCents,
+      product: {
+        id: item.productId,
+        name: item.name,
+        slug: item.slug,
+        description: item.description,
+        category: item.category,
+        subCategory: item.subCategory,
+        imageUrl: item.imageUrl,
+      },
+    }));
+
+    res.json({ order, items: payloadItems });
   } catch (error) {
     next(error);
   }
