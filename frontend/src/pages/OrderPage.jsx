@@ -162,7 +162,7 @@ const OrderPage = () => {
                       </p>
 
                       <p className="text-lg font-black tabular-nums text-base-content sm:text-xl">
-                        {formatPrice(o.totalCents, "usd")}
+                        {formatPrice(o.totalCents, "php")}
                       </p>
                     </div>
 
