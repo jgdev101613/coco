@@ -1,9 +1,15 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router";
 import useOrderVideoPage from "../hooks/useOrderVideoPage";
 import { OrderVideoSkeleton } from "../components/LoadingSkeletons";
 import { PageError } from "../components/PageError";
-import { ArrowLeftIcon, LockIcon, VideoIcon } from "lucide-react";
+import {
+  ArrowLeftIcon,
+  ExpandIcon,
+  LockIcon,
+  MinimizeIcon,
+  VideoIcon,
+} from "lucide-react";
 
 import {
   CallControls,
@@ -24,6 +30,8 @@ function OrderVideoPage() {
   const pageRef = useRef(null);
   const headerRef = useRef(null);
   const callRef = useRef(null);
+  const videoContainerRef = useRef(null);
+  const [isFullscreen, setIsFullscreen] = useState(false);
 
   const { call, client, error, id, isLoading, loadError, order, paid } =
     useOrderVideoPage();
@@ -60,6 +68,30 @@ function OrderVideoPage() {
 
     return () => ctx.revert();
   }, [isLoading, loadError, error, order, paid, client, call]);
+
+  useEffect(() => {
+    function onFullscreenChange() {
+      setIsFullscreen(Boolean(document.fullscreenElement));
+    }
+
+    document.addEventListener("fullscreenchange", onFullscreenChange);
+
+    return () => {
+      document.removeEventListener("fullscreenchange", onFullscreenChange);
+    };
+  }, []);
+
+  async function toggleFullscreen() {
+    try {
+      if (!document.fullscreenElement) {
+        await videoContainerRef.current?.requestFullscreen();
+      } else {
+        await document.exitFullscreen();
+      }
+    } catch (err) {
+      console.error(err);
+    }
+  }
 
   if (isLoading) return <OrderVideoSkeleton />;
 
@@ -127,14 +159,36 @@ function OrderVideoPage() {
       </div>
 
       <section
-        ref={callRef}
-        className="flex min-h-136 flex-col overflow-hidden rounded-3xl border border-white/10 bg-neutral-950 shadow-sm"
+        ref={(el) => {
+          callRef.current = el;
+          videoContainerRef.current = el;
+        }}
+        className={`relative flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-neutral-950 shadow-sm transition-all duration-300 ${
+          isFullscreen
+            ? "h-screen w-screen rounded-none border-none"
+            : "min-h-136"
+        }`}
       >
+        {/* Top Controls */}
+        <div className="absolute right-4 top-4 z-50">
+          <button
+            type="button"
+            onClick={toggleFullscreen}
+            className="flex size-11 items-center justify-center rounded-2xl border border-white/10 bg-black/40 text-white backdrop-blur-xl transition hover:border-yellow-400/40 hover:text-yellow-400"
+          >
+            {isFullscreen ? (
+              <MinimizeIcon className="size-5" />
+            ) : (
+              <ExpandIcon className="size-5" />
+            )}
+          </button>
+        </div>
+
         <StreamVideo client={client}>
           <StreamCall call={call}>
             <StreamTheme className="str-video__theme-custom">
               <div className="flex min-h-0 flex-1 flex-col">
-                <div className="relative min-h-112 flex-1 bg-neutral-950 text-white">
+                <div className="relative flex-1 bg-neutral-950 text-white">
                   <SpeakerLayout />
                 </div>
 
