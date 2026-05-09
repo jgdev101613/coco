@@ -19,6 +19,7 @@ import OrderDetailPage from "./pages/OrderDetailPage";
 import OrderChatPage from "./pages/OrderChatPage";
 import OrderSummaryPage from "./pages/OrderSummaryPage";
 import ProductsPage from "./pages/ProductsPage";
+import OrderVideoPage from "./pages/OrderVideoPage";
 
 function App() {
   const { isLoaded, isSignedIn } = useAuth();
@@ -38,6 +39,12 @@ function App() {
         />
         <Route path="/checkout/return" element={<CheckoutReturnPage />} />
         <Route path="/demo-sentry" element={<SentryDemoPage />} />
+        <Route
+          path="/orders/:id/call"
+          element={
+            isSignedIn ? <OrderVideoPage /> : <Navigate to={"/"} replace />
+          }
+        />
 
         {/* Nested Route */}
         <Route path="/orders/:id" element={<OrderDetailPage />}>

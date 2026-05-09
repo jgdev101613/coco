@@ -1,0 +1,144 @@
+/* src/styles/stream-coco.css */
+
+.str-chat {
+  --str-chat__primary-color: #facc15;
+  --str-chat__active-primary-color: #eab308;
+  --str-chat__surface-color: #111111;
+  --str-chat__secondary-surface-color: #18181b;
+  --str-chat__text-color: #f8fafc;
+
+  height: 100%;
+  font-family: inherit;
+  background: transparent;
+}
+
+/* Whole channel */
+.str-chat__channel {
+  height: 100%;
+  background:
+    radial-gradient(
+      circle at top right,
+      rgba(250, 204, 21, 0.1),
+      transparent 30%
+    ),
+    #0a0a0a;
+}
+
+/* Header */
+.str-chat__header-livestream,
+.str-chat__channel-header {
+  background: rgba(17, 17, 17, 0.95) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  color: white !important;
+}
+
+/* Message list */
+.str-chat__list {
+  background: transparent !important;
+  padding: 1rem !important;
+}
+
+/* Message bubble */
+.str-chat__message-simple-content {
+  background: #18181b !important;
+  color: #f8fafc !important;
+  border-radius: 1.25rem !important;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: none !important;
+}
+
+/* Own message bubble */
+.str-chat__li--right .str-chat__message-simple-content {
+  background: #facc15 !important;
+  color: #111111 !important;
+  border: none !important;
+}
+
+/* Message text */
+.str-chat__message-text-inner,
+.str-chat__message-simple-text-inner {
+  color: inherit !important;
+}
+
+/* User name / metadata */
+.str-chat__message-simple-name,
+.str-chat__message-simple-timestamp {
+  color: rgba(255, 255, 255, 0.45) !important;
+}
+
+/* Own message metadata */
+.str-chat__li--right .str-chat__message-simple-name,
+.str-chat__li--right .str-chat__message-simple-timestamp {
+  color: rgba(0, 0, 0, 0.55) !important;
+}
+
+/* Input area */
+.str-chat__message-input {
+  background: #111111 !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+  padding: 0.75rem !important;
+}
+
+/* Textarea wrapper */
+.str-chat__message-input-inner {
+  background: #18181b !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 1rem !important;
+}
+
+/* Textarea */
+.str-chat__message-textarea textarea {
+  background: transparent !important;
+  color: white !important;
+  caret-color: #facc15 !important;
+}
+
+.str-chat__message-textarea textarea::placeholder {
+  color: rgba(255, 255, 255, 0.35) !important;
+}
+
+/* Send button */
+.str-chat__send-button,
+.str-chat__send-button svg {
+  color: #facc15 !important;
+}
+
+/* Attachment / action buttons */
+.str-chat__message-input-tools button,
+.str-chat__message-input-tools svg {
+  color: rgba(255, 255, 255, 0.55) !important;
+}
+
+.str-chat__message-input-tools button:hover,
+.str-chat__message-input-tools button:hover svg {
+  color: #facc15 !important;
+}
+
+/* Thread panel */
+.str-chat__thread {
+  background: #111111 !important;
+  border-left: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Date separator */
+.str-chat__date-separator-date {
+  background: #18181b !important;
+  color: rgba(255, 255, 255, 0.5) !important;
+  border-radius: 999px !important;
+  padding: 0.25rem 0.75rem !important;
+}
+
+/* Scrollbar */
+.str-chat ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.str-chat ::-webkit-scrollbar-thumb {
+  background: rgba(250, 204, 21, 0.35);
+  border-radius: 999px;
+}
+
+.str-chat ::-webkit-scrollbar-track {
+  background: transparent;
+}
