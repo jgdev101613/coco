@@ -13,8 +13,8 @@ const router = Router();
 router.use(requireAdmin);
 
 router.get("/imagekit/auth", getImageKitAuth);
-router.get("/", listAdminProducts);
-router.post("/", createAdminProduct);
+router.get("/products", listAdminProducts);
+router.post("/products", createAdminProduct);
 router.patch("/products/:id", updateAdminProduct);
 router.delete("/products/:id", deleteAdminProduct);
 

@@ -8,14 +8,14 @@ import { db } from "../db";
 import { orderItems, productImages, products } from "../db/schema";
 import { eq, count } from "drizzle-orm";
 import z from "zod";
-import { deleteImageKitAsset } from "../lib/ImageKit";
+import { deleteImageKitAsset } from "../lib/imagekit";
 
 const env = getEnv();
 
 const productCreate = z.object({
   slug: z.string().min(1),
   name: z.string().min(1),
-  stock: z.number().int().default(0),
+  stock: z.number().int().min(0).default(0),
   category: z.string().min(1).default("Uncategorized"),
   subCategory: z.string().min(1).default("Uncategorized"),
   description: z.string().default(""),
@@ -29,9 +29,10 @@ const productCreate = z.object({
         imageUrl: z.string().url(),
         imageKitFileId: z.string().optional().nullable(),
         isPrimary: z.boolean().default(false),
-        sortOrder: z.number().int().default(0),
+        sortOrder: z.number().int().min(0).default(0),
       }),
     )
+    .max(10, "Maximum of 10 images allowed")
     .optional(),
 });
 
@@ -51,6 +52,8 @@ const productPatch = productCreate
           sortOrder: z.number().int().default(0),
         }),
       )
+
+      .max(10, "Maximum of 10 images allowed")
       .optional(),
   })
   .partial();
@@ -65,7 +68,7 @@ function buildProductUpdateSet(body: z.infer<typeof productPatch>) {
   if (body.subCategory !== undefined) data.subCategory = body.subCategory;
   if (body.description !== undefined) data.description = body.description;
   if (body.priceCents !== undefined) data.priceCents = body.priceCents;
-  if (body.currency !== undefined) data.currency = body.category;
+  if (body.currency !== undefined) data.currency = body.currency;
   if (body.active !== undefined) data.active = body.active;
 
   return data;
@@ -122,16 +125,29 @@ export async function listAdminProducts(
   try {
     const rows = await db.query.products.findMany({
       with: {
-        productImages: true,
+        productImages: {
+          orderBy: (productImages, { asc }) => [asc(productImages.sortOrder)],
+        },
       },
-
       orderBy: (products, { desc }) => [desc(products.createdAt)],
+    });
+
+    const payload = rows.map((product) => {
+      const primaryImage =
+        product.productImages.find((img) => img.isPrimary) ??
+        product.productImages[0] ??
+        null;
+
+      return {
+        ...product,
+        imageUrl: primaryImage?.imageUrl ?? null,
+      };
     });
 
     res.json({
       success: true,
       message: "Products found",
-      products: rows,
+      products: payload,
     });
   } catch (error) {
     next(error);
@@ -154,20 +170,24 @@ export async function createAdminProduct(
       return;
     }
 
-    const { images, ...productData } = parsed.data;
+    const { images = [], ...productData } = parsed.data;
 
-    // Create product
+    const normalizedImages = images.map((img, index) => ({
+      ...img,
+      isPrimary: images.some((i) => i.isPrimary) ? img.isPrimary : index === 0,
+      sortOrder: img.sortOrder ?? index,
+    }));
+
     const [product] = await db.insert(products).values(productData).returning();
 
-    // Insert images if exists
-    if (images?.length) {
+    if (normalizedImages.length > 0) {
       await db.insert(productImages).values(
-        images.map((img) => ({
+        normalizedImages.map((img, index) => ({
           productId: product.id,
           imageUrl: img.imageUrl,
-          imageKitFileId: img.imageKitFileId || null,
+          imageKitFileId: img.imageKitFileId ?? null,
           isPrimary: img.isPrimary,
-          sortOrder: img.sortOrder,
+          sortOrder: img.sortOrder ?? index,
         })),
       );
     }
@@ -339,7 +359,7 @@ export async function deleteAdminProduct(
       await tx.delete(products).where(eq(products.id, id));
     });
 
-    res.status(204).end();
+    res.json({ ok: true });
   } catch (error) {
     next(error);
   }

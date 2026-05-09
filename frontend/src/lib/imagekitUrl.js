@@ -24,25 +24,26 @@ function buildCocoImageLayer({ w, h }) {
 
   let overlayWidth = 120;
 
-  // Responsive watermark sizing
   if (maxDim <= 180) overlayWidth = 40;
   else if (maxDim <= 240) overlayWidth = 55;
   else if (maxDim <= 400) overlayWidth = 70;
   else if (maxDim <= 700) overlayWidth = 90;
-  else overlayWidth = 120;
 
   return [
     "l-image",
-    "i-watermarks/coco-watermark.png",
+    "i-watermarks@@coco-watermark.png",
     `w-${overlayWidth}`,
-    "oi-65",
+
+    // ✅ opacity, not oi
+    "o-65",
+
+    // ✅ negative offset syntax
     "lx-N14",
     "ly-14",
-    "lap-top_right",
+
     "l-end",
   ].join(",");
 }
-
 /**
  * Full ImageKit transformation
  */
@@ -55,7 +56,7 @@ function buildImageKitTransform({ w, h }) {
     "f-auto",
   ].join(",");
 
-  return `${base}:${buildNorthwindImageLayer({ w, h })}`;
+  return `${base}:${buildCocoImageLayer({ w, h })}`;
 }
 
 /**
@@ -78,7 +79,7 @@ function buildTrSegment({ w, h, q = 80, f = "auto", crop, watermark = false }) {
   parts.push(`f-${f}`);
   const base = `tr:${parts.join(",")}`;
   if (!watermark) return base;
-  return `${base}:${buildNorthwindTextLayer({ w, h })}`;
+  return `${base}:${buildCocoImageLayer({ w, h })}`;
 }
 
 /**
@@ -155,7 +156,7 @@ export function imageKitOptimizedUrl(url, opts = {}) {
 }
 
 /**
- * Same optimizations as {@link imageKitOptimizedUrl} plus Northwind text overlay (for share/download).
+ * Same optimizations as {@link imageKitOptimizedUrl} plus Coco image overlay (for share/download).
  * Non-ImageKit URLs are returned unchanged.
  */
 export function imageKitWatermarkedUrl(url, opts = {}) {

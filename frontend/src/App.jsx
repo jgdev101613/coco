@@ -20,6 +20,7 @@ import OrderChatPage from "./pages/OrderChatPage";
 import OrderSummaryPage from "./pages/OrderSummaryPage";
 import ProductsPage from "./pages/ProductsPage";
 import OrderVideoPage from "./pages/OrderVideoPage";
+import AdminProducsPage from "./pages/AdminProducsPage";
 
 function App() {
   const { isLoaded, isSignedIn } = useAuth();
@@ -43,6 +44,12 @@ function App() {
           path="/orders/:id/call"
           element={
             isSignedIn ? <OrderVideoPage /> : <Navigate to={"/"} replace />
+          }
+        />
+        <Route
+          path="/admin"
+          element={
+            isSignedIn ? <AdminProducsPage /> : <Navigate to={"/"} replace />
           }
         />
 
