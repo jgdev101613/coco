@@ -120,7 +120,7 @@ const Navbar = () => {
 
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
-      const nearTop = currentScrollY < 80;
+      const nearTop = currentScrollY < 200;
       const scrollingUp = currentScrollY < lastScrollY;
 
       if (nearTop || scrollingUp) {
