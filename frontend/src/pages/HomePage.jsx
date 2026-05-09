@@ -3,6 +3,7 @@ import { useHomeCatalog } from "../hooks/useHomeCatalog";
 import HomeHero from "../components/HomeHero";
 import { TrustStrip } from "../components/TrustStrip";
 import Catalog from "../components/Catalog";
+import toast from "react-hot-toast";
 
 const HomePage = () => {
   const {
@@ -15,6 +16,7 @@ const HomePage = () => {
     loadingList,
     setCategory,
   } = useHomeCatalog();
+
   return (
     <div className="space-y-12">
       <HomeHero categories={categories} loadingCategories={loadingCategories} />

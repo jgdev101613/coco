@@ -2,6 +2,7 @@ import { useAuth } from "@clerk/react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { apiFetch } from "../lib/api";
+import toast from "react-hot-toast";
 
 export function useAdminProductsPage() {
   const { getToken, isSignedIn } = useAuth();
@@ -40,11 +41,19 @@ export function useAdminProductsPage() {
     },
 
     onSuccess: () => {
+      toast.success("Product created successfully");
       queryClient.invalidateQueries({ queryKey: ["admin", "products"] });
       queryClient.invalidateQueries({ queryKey: ["products"] });
       queryClient.invalidateQueries({ queryKey: ["product-categories"] });
       setModalOpen(false);
       setEditing(null);
+    },
+    onError: (err) => {
+      toast.error("Creating product failed");
+      console.log(err);
+      window.alert(
+        err instanceof Error ? err.message : "Create product failed",
+      );
     },
   });
 
@@ -55,11 +64,13 @@ export function useAdminProductsPage() {
         method: "DELETE",
       }),
     onSuccess: () => {
+      toast.success("Product deleted successfully");
       queryClient.invalidateQueries({ queryKey: ["admin", "products"] });
       queryClient.invalidateQueries({ queryKey: ["products"] });
       queryClient.invalidateQueries({ queryKey: ["product-categories"] });
     },
     onError: (err) => {
+      toast.error("Deleting product failed");
       console.log(err);
       window.alert(err instanceof Error ? err.message : "Delete failed");
     },

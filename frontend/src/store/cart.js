@@ -1,3 +1,4 @@
+import toast from "react-hot-toast";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 
@@ -15,6 +16,7 @@ export const useCart = create(
         } else {
           items.push({ productId, quantity: qty });
         }
+        toast.success("Product added to cart");
         set({ items });
       },
 

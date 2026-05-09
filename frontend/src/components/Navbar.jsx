@@ -246,7 +246,7 @@ const Navbar = () => {
               <ShoppingCartIcon className="relative z-10 size-5 transition-transform duration-300 group-hover:scale-110" />
 
               {cartCount > 0 && (
-                <span className="absolute right-1 top-1 flex min-h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-bold text-primary-content shadow-lg">
+                <span className="absolute z-20 right-1.75 top-1.5 flex min-h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-bold text-primary-content shadow-lg">
                   {cartCount > 99 ? "99+" : cartCount}
                 </span>
               )}
