@@ -115,6 +115,42 @@ const Navbar = () => {
       );
   }, []);
 
+  useEffect(() => {
+    let lastScrollY = window.scrollY;
+
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+      const nearTop = currentScrollY < 80;
+      const scrollingUp = currentScrollY < lastScrollY;
+
+      if (nearTop || scrollingUp) {
+        gsap.to(navbarRef.current, {
+          y: 0,
+          opacity: 1,
+          duration: 1,
+          ease: "power3.out",
+          pointerEvents: "auto",
+        });
+      } else {
+        gsap.to(navbarRef.current, {
+          y: -120,
+          opacity: 0,
+          duration: 1,
+          ease: "power3.out",
+          pointerEvents: "none",
+        });
+      }
+
+      lastScrollY = currentScrollY;
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
+
   return (
     <header
       ref={navbarRef}
