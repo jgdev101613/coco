@@ -51,9 +51,9 @@ export function useAdminProductsPage() {
     onError: (err) => {
       toast.error("Creating product failed");
       console.log(err);
-      window.alert(
-        err instanceof Error ? err.message : "Create product failed",
-      );
+      // window.alert(
+      //   err instanceof Error ? err.message : "Create product failed",
+      // );
     },
   });
 
@@ -72,7 +72,7 @@ export function useAdminProductsPage() {
     onError: (err) => {
       toast.error("Deleting product failed");
       console.log(err);
-      window.alert(err instanceof Error ? err.message : "Delete failed");
+      // window.alert(err instanceof Error ? err.message : "Delete failed");
     },
   });
 

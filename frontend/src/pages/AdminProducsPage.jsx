@@ -5,6 +5,7 @@ import { PackageIcon, PencilIcon, PlusIcon, Trash2Icon } from "lucide-react";
 import { formatPrice } from "../utils/format.js";
 import { AdminProductForm } from "../components/AdminProductForm.jsx";
 import { Navigate } from "react-router";
+import { confirmToast } from "../utils/ConfirmToast.jsx";
 
 function AdminProductsPage() {
   const {
@@ -24,8 +25,16 @@ function AdminProductsPage() {
     return <Navigate to="/" replace />;
   }
 
-  function handleDeleteProduct(product) {
-    if (!window.confirm(`Delete "${product.name}" permanently?`)) return;
+  async function handleDeleteProduct(product) {
+    const confirmed = await confirmToast({
+      title: "Delete product?",
+      message: `Delete "${product.name}" permanently? This action cannot be undone.`,
+      confirmText: "Delete",
+      cancelText: "Cancel",
+      confirmClassName: "bg-red-500 hover:bg-red-600 text-white",
+    });
+
+    if (!confirmed) return;
 
     deleteMutation.mutate(product.id);
   }
