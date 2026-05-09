@@ -107,7 +107,7 @@ export const orderItems = pgTable("order_items", {
   orderId: uuid("order_id")
     .notNull()
     .references(() => orders.id, { onDelete: "cascade" }),
-  productId: uuid("product_ud")
+  productId: uuid("product_id")
     .notNull()
     .references(() => products.id, { onDelete: "restrict" }),
   quantity: integer("quantity").notNull(),
