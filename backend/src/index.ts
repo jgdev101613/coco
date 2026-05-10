@@ -84,7 +84,7 @@ Sentry.setupExpressErrorHandler(app);
 
 app.use(
   (
-    _err: unknown,
+    err: unknown,
     _req: express.Request,
     res: express.Response,
     _next: express.NextFunction,
@@ -92,6 +92,7 @@ app.use(
     const sentryId = (res as express.Response & { sentry?: string }).sentry;
 
     res.status(500).json({
+      message: err,
       error: "Internal server error",
       ...(sentryId !== undefined && { sentryId }),
     });
