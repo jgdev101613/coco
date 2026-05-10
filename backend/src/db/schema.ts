@@ -77,6 +77,10 @@ export const checkoutSessions = pgTable("checkout_sessions", {
     .notNull()
     .references(() => users.id, { onDelete: "cascade" }),
   polarCheckoutId: text("polar_checkout_id").unique(),
+
+  // Hitpay
+  hitpayPaymentRequestId: text("hitpay_payment_request_id"),
+
   lines: jsonb("lines").$type<CheckoutSessionLine[]>().notNull(),
   totalCents: integer("total_cents").notNull(),
   currency: text("currency").notNull(),
@@ -93,6 +97,12 @@ export const orders = pgTable("orders", {
   status: text("status").$type<OrderStatus>().notNull().default("pending"),
   polarCheckoutId: text("polar_checkout_id"),
   polarOrderId: text("polar_order_id").unique(),
+
+  // Hitpay
+  hitpayPaymentRequestId: text("hitpay_payment_request_id"),
+  hitpayPaymentId: text("hitpay_payment_id"),
+  paymentProvider: text("payment_provider").default("hitpay"),
+
   totalCents: integer("total_cents").notNull().default(0),
   createdAt: timestamp("created_at", { withTimezone: true })
     .defaultNow()

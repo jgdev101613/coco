@@ -28,6 +28,10 @@ const envSchema = z.object({
   IMAGEKIT_URL_ENDPOINT: z.string().url(),
 
   SENTRY_DSN: z.string().url().optional(),
+
+  HITPAY_MODE: z.string().optional(),
+  HITPAY_API_KEY: z.string().min(1),
+  HITPAY_WEBHOOK_SALT: z.string().min(1),
 });
 
 export type Env = z.infer<typeof envSchema>;

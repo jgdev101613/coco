@@ -26,6 +26,9 @@ import orderRouter from "./routes/orderRoutes";
 import { polarWebhookHandler } from "./webhooks/polar";
 import { sentryClerkUserMiddleware } from "./middleware/sentryClerkUser";
 
+// Hitpay
+import { hitpayWebhookHandler } from "./webhooks/hitpay";
+
 const env = getEnv();
 const app = express();
 
@@ -37,6 +40,10 @@ app.post("/webhooks/clerk", rawJson, (req, res) => {
 
 app.post("/webhooks/polar", rawJson, (req, res) => {
   void polarWebhookHandler(req, res);
+});
+
+app.post("/webhooks/hitpay", rawJson, (req, res) => {
+  void hitpayWebhookHandler(req, res);
 });
 
 app.use(express.json());
