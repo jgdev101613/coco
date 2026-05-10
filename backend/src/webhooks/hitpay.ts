@@ -66,13 +66,16 @@ export async function hitpayCreatePaymentRequest(
   const payload = {
     amount: toMajorAmount(input.amountCents),
     currency: input.currency.toUpperCase(),
-    payment_methods: input.paymentMethods ?? ["card", "gcash"],
     email: input.email ?? undefined,
     name: input.name ?? undefined,
     purpose: input.purpose,
     reference_number: input.referenceNumber,
     redirect_url: input.redirectUrl,
     allow_repeated_payments: "false",
+
+    ...(input.paymentMethods?.length
+      ? { payment_methods: input.paymentMethods }
+      : {}),
   };
 
   const response = await fetch(`${baseUrl}/v1/payment-requests`, {

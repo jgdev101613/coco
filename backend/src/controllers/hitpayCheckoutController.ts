@@ -117,7 +117,6 @@ export async function createCheckout(
       redirectUrl,
       email: localUser.email,
       name: localUser.displayName ?? undefined,
-      paymentMethods: ["card", "gcash"],
     });
 
     await db
