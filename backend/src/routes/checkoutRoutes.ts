@@ -1,6 +1,6 @@
 import { Router } from "express";
-import { createCheckout } from "../controllers/hitpayCheckoutController";
-// import { createCheckout } from "../controllers/checkoutController";
+// import { createCheckout } from "../controllers/hitpayCheckoutController";
+import { createCheckout } from "../controllers/checkoutController";
 
 const router = Router();
 
